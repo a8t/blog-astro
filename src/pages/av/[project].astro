@@ -1,0 +1,48 @@
+---
+import Base from "@/layouts/Base.astro";
+import PostHogLayout from "@/layouts/PostHogLayout.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+
+export async function getStaticPaths() {
+  const projects = await getSinglePage("av");
+
+  return projects.map((page) => ({
+    params: {
+      project: page.slug,
+    },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const { Content } = await page.render();
+const { title, year, format, role } = page.data;
+---
+
+<PostHogLayout>
+  <Base title={`${title} | A/V`} description={role}>
+    <section class="section">
+      <div class="container">
+        <p class="mb-4 text-center">
+          <a href="/av">Back to A/V</a>
+        </p>
+        <h1 set:html={markdownify(title)} class="h2 page-heading" />
+        <p class="mb-2 text-center text-sm font-medium text-text">
+          {year} / {format}
+        </p>
+        <p class="mb-8 text-center italic text-text">{role}</p>
+        <div class="content">
+          <Content />
+        </div>
+        <div class="mt-16 text-center">
+          <p class="mb-6">
+            Planning a livestreamed or hybrid conference? Get in touch about A/V
+            support.
+          </p>
+          <a href="/contact" class="btn btn-primary no-underline">Contact</a>
+        </div>
+      </div>
+    </section>
+  </Base>
+</PostHogLayout>
