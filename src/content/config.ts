@@ -28,8 +28,20 @@ const pagesCollection = defineCollection({
   }),
 });
 
+// Livestream / hybrid conference A/V portfolio entries
+const avCollection = defineCollection({
+  schema: z.object({
+    title: z.string(),
+    year: z.string(),
+    format: z.string(),
+    role: z.string(),
+    draft: z.boolean().optional(),
+  }),
+});
+
 // Export collections
 export const collections = {
   posts: postsCollection,
   pages: pagesCollection,
+  av: avCollection,
 };
