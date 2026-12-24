@@ -1,0 +1,54 @@
+---
+import Base from "@/layouts/Base.astro";
+import PostHogLayout from "@/layouts/PostHogLayout.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+
+const projects = await getSinglePage("av");
+---
+
+<PostHogLayout>
+  <Base
+    title="A/V"
+    description="Livestream and hybrid conference A/V work. Placeholder portfolio."
+  >
+    <section class="section">
+      <div class="container text-center">
+        <h1 class="h2 page-heading">A/V</h1>
+        <p>
+          Livestream and hybrid conference audio/video work. This page is a
+          placeholder portfolio: the cards below are unfinished and will be
+          replaced with real projects.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          projects.map((project) => (
+            <article class="rounded-sm md:bg-stone-100 md:p-5">
+              <p class="mb-2 text-xs font-medium text-text opacity-75">
+                {project.data.year} / {project.data.format}
+              </p>
+              <h2 class="h5 mb-2">
+                <a
+                  href={`/av/${project.slug}`}
+                  class="block no-underline hover:text-primary"
+                >
+                  {project.data.title}
+                </a>
+              </h2>
+              <p class="text-text italic">{project.data.role}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-16 text-center">
+        <p class="mb-6">
+          Planning a livestreamed or hybrid conference? Get in touch about A/V
+          support.
+        </p>
+        <a href="/contact" class="btn btn-primary no-underline">Contact</a>
+      </div>
+    </section>
+  </Base>
+</PostHogLayout>

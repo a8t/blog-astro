@@ -11,6 +11,10 @@
     {
       "name": "Chords",
       "url": "/chords"
+    },
+    {
+      "name": "A/V",
+      "url": "/av"
     }
   ],
   "footer": [
